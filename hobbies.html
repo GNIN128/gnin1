@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的爱好 - LQH的第一个网页</title>
+    <style>
+        /* 基础样式 - 与主页保持一致 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 导航栏 */
+        .nav-bar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+            border-bottom: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .nav-bar::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .back-btn {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .page-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            color: #cccccc;
+            font-size: 1.2em;
+        }
+        
+        /* 爱好网格布局 */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .hobby-section {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        
+        .hobby-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            border-radius: 17px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .hobby-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .hobby-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .hobby-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+        
+        .hobby-title {
+            font-size: 1.8em;
+            color: #ff69b4;
+        }
+        
+        /* 图片展示区域 */
+        .images-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .hobby-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hobby-image:hover {
+            transform: scale(1.05);
+            border-color: #ff69b4;
+        }
+        
+        .image-caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #cccccc;
+            margin-top: 5px;
+        }
+        
+        .hobby-description {
+            color: #cccccc;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        
+        .hobby-details {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .detail-item {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .detail-item::before {
+            content: '•';
+            color: #ff69b4;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        /* 动画效果 */
+        @keyframes borderGlow {
+            0% {
+                opacity: 0.8;
+                background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            }
+            100% {
+                opacity: 1;
+                background: linear-gradient(45deg, #ba55d3, #9370db, #da70d6, #8a2be2);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2em;
+            }
+            
+            .images-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="logo">LQH的个人空间</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- 页面标题 -->
+        <header class="page-header">
+            <h1 class="page-title">我的爱好</h1>
+            <p class="page-subtitle">爱玩些啥？！</p>
+        </header>
+        
+        <!-- 爱好内容区域 -->
+        <main class="hobbies-grid">
+            <!-- 篮球爱好 -->
+            <section class="hobby-section">
+                <div class="hobby-header">
+                    <div class="hobby-icon">🏀</div>
+                    <h2 class="hobby-title">篮球</h2>
+                </div>
+                
+                <p class="hobby-description">
+                    初中开始打篮球，迷恋中距离技术
+                    没有最喜欢的队伍，只有最喜欢的球星
+                </p>
+                
+                <!-- 图片展示区域 -->
+                <div class="images-container">
+                    <div>
+                        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.b74b07b7efbf1dd5dd1578a651efa87a?rik=O28oUNa%2bkNgJLA&riu=http%3a%2f%2fpuui.qpic.cn%2fvpic_cover%2ff33128vjok1%2ff33128vjok1_hz.jpg%2f1280&ehk=Sy6A9yiSJD6l6MMm7EG1aF9wqkpEUjrVHDrSUbb1Fo0%3d&risl=&pid=ImgRaw&r=0" alt="NBA球星1" class="hobby-image">
+                        <p class="image-caption">1stttttt!!!! - Lamelo Ball</p>
+                    </div>
+                    <div>
+                        <img src="https://tu.duoduocdn.com/uploads/day_221201/6388557f39061_watermark.jpg" alt="NBA球星2" class="hobby-image">
+                        <p class="image-caption">2ndddddd!!!! - DeMar DeRozan</p>
+                    </div>
+                </div>
+                
+                <div class="hobby-details">
+                    <div class="detail-item">作为后卫，当然非常关注后卫球员啦</div>
+                    <div class="detail-item">Melo:球风华丽,传球极具想象力（但是伤病太多了）</div>
+                    <div class="detail-item">Deboo:中距离大师,21年连场绝杀直接转粉</div>
+                    <div class="detail-item"></div>
+                </div>
+            </section>
+            
+            <!-- 羽毛球爱好 -->
+            <section class="hobby-section">
+                <div class="hobby-header">
+                    <div class="hobby-icon">🎯</div>
+                    <h2 class="hobby-title">羽毛球</h2>
+                </div>
+                
+                <p class="hobby-description">
+                    羽毛球是我放松身心的最佳方式。喜欢羽毛球的速度感和技巧性。
+                </p>
+                
+                <div class="hobby-details">
+                    <div class="detail-item">球龄:12年(初高中打的少)</div>
+                    <div class="detail-item">擅长：未知，但是不擅长的技术一定是反手</div>
+                    <div class="detail-item">最喜欢的球风：印尼传统手法流</div>
+                    <div class="detail-item">装备:YONEX ax88dpro & VICTOR TKF隼</div>
+                </div>
+            </section>
+            
+            <!-- 游戏爱好 -->
+            <section class="hobby-section">
+                <div class="hobby-header">
+                    <div class="hobby-icon">🎨</div>
+                    <h2 class="hobby-title">瓦罗兰特</h2>
+                </div>
+                
+                <p class="hobby-description">
+                    非常具有竞技性的游戏,需要枪法,思路还有及能理解.娱乐性质也很强!
+                </p>
+                
+            <!-- 绘画爱好 -->
+            <section class="hobby-section">
+                <div class="hobby-header">
+                    <div class="hobby-icon">🎯</div>
+                    <h2 class="hobby-title">速写&素描</h2>
+                </div>
+                
+                <p class="hobby-description">
+                    画了4年速写&素描,但初高中疏于练习，现在已经丧失该技能......很少有人相信我会画画
+                </p>
+                
+                <div class="hobby-details">
+                    <div class="detail-item">细节(unknown)</div>
+                </div>
+            </section>

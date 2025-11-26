@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐世界 - LQH的第一个网页</title>
+    <style>
+        /* 基础样式 - 与主页保持一致 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 导航栏 */
+        .nav-bar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+            border-bottom: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .nav-bar::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .back-btn {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .page-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            color: #cccccc;
+            font-size: 1.2em;
+        }
+        
+        /* 艺术家网格布局 */
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .artist-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .artist-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            border-radius: 17px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .artist-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .artist-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .artist-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+        
+        .artist-name {
+            font-size: 1.8em;
+            color: #ff69b4;
+        }
+        
+        .artist-info {
+            color: #cccccc;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        /* 专辑封面展示 */
+        .albums-section {
+            margin: 20px 0;
+        }
+        
+        .section-title {
+            font-size: 1.2em;
+            color: #ff69b4;
+            margin-bottom: 15px;
+            border-left: 3px solid #ff69b4;
+            padding-left: 10px;
+        }
+        
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .album-cover {
+            width: 100%;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .album-cover:hover {
+            transform: scale(1.05);
+            border-color: #ff69b4;
+        }
+        
+        .album-info {
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        .album-title {
+            font-size: 0.8em;
+            color: #cccccc;
+        }
+        
+        .album-year {
+            font-size: 0.7em;
+            color: #888;
+        }
+        
+        /* 热门歌曲列表 */
+        .top-tracks {
+            margin: 20px 0;
+        }
+        
+        .track-list {
+            list-style: none;
+        }
+        
+        .track-item {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .track-item:last-child {
+            border-bottom: none;
+        }
+        
+        .track-name {
+            color: #ffffff;
+        }
+        
+        .track-plays {
+            color: #ff69b4;
+            font-size: 0.9em;
+        }
+        
+        /* 音乐风格标签 */
+        .genre-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .genre-tag {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+        
+        /* 个人推荐部分 */
+        .recommendation {
+            background: rgba(255, 105, 180, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ff69b4;
+        }
+        
+        .recommendation-title {
+            color: #ff69b4;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        /* 动画效果 */
+        @keyframes borderGlow {
+            0% {
+                opacity: 0.8;
+                background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            }
+            100% {
+                opacity: 1;
+                background: linear-gradient(45deg, #ba55d3, #9370db, #da70d6, #8a2be2);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .artists-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2em;
+            }
+            
+            .albums-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="logo">LQH的个人空间</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- 页面标题 -->
+        <header class="page-header">
+            <h1 class="page-title">音乐世界</h1>
+            <p class="page-subtitle">探索我的音乐品味，分享喜爱的艺术家和专辑</p>
+        </header>
+        
+        <!-- 艺术家展示区域 -->
+        <main class="artists-grid">
+            <!-- Juice WRLD -->
+            <section class="artist-card">
+                <div class="artist-header">
+                    <div class="artist-icon">🎤</div>
+                    <h2 class="artist-name">Juice WRLD</h2>
+                </div>
+                
+                <div class="artist-info">
+                    Jarad Anthony Higgins (1998-2019)，美国说唱歌手、歌手和词曲作者。
+                    以其情感丰富的歌词、旋律性的说唱风格和即兴创作能力而闻名。
+                </div>
+                
+                <div class="genre-tags">
+                    <span class="genre-tag">Emo Rap</span>
+                    <span class="genre-tag">Hip Hop</span>
+                    <span class="genre-tag">SoundCloud Rap</span>
+                </div>
+                
+                <!-- 专辑封面 -->
+                <div class="albums-section">
+                    <h3 class="section-title">经典专辑</h3>
+                    <div class="albums-grid">
+                        <div class="album-item">
+                            <img src="https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/65/58/be/6558be8f-a2e6-c28f-2d50-429b1ac40939/23UMGIM49820.rgb.jpg/1200x1200bf-60.jpg"
+                            <div class="album-info">
+                                <div class="album-title">Goodbye & Good Riddance</div>
+                                <div class="album-year">2018</div>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="https://m.media-amazon.com/images/I/91h0Ax5StEL._AC_SL1500_.jpg" 
+                                 alt="Death Race for Love" class="album-cover">
+                            <div class="album-info">
+                                <div class="album-title">Death Race for Love</div>
+                                <div class="album-year">2019</div>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="https://tse4-mm.cn.bing.net/th/id/OIP-C.WH1UPR0in02eCDGE3CErcgHaHa?w=167&h=180&c=7&r=0&o=7&dpr=2&pid=1.7&rm=3" 
+                                 alt="Legends Never Die" class="album-cover">
+                            <div class="album-info">
+                                <div class="album-title">Legends Never Die</div>
+                                <div class="album-year">2020</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 热门歌曲 -->
+                <div class="top-tracks">
+                    <h3 class="section-title">热门歌曲</h3>
+                    <ul class="track-list">
+                        <li class="track-item">
+                            <span class="track-name">Lucid Dreams</span>
+                            <span class="track-plays">⭐ 经典</span>
+                        </li>
+                        <li class="track-item">
+                            <span class="track-name">All Girls Are The Same</span>
+                            <span class="track-plays">🔥 热门</span>
+                        </li>
+                        <li class="track-item">
+                            <span class="track-name">Robbery</span>
+                            <span class="track-plays">💔 情感</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="recommendation">
+                    <div class="recommendation-title">个人推荐</div>
+                    <div>《Lucid Dreams》展现了Juice WRLD独特的情感表达能力，将emo和rap完美结合。</div>
+                </div>
+            </section>
+            
+            <!-- XXXTENTACION -->
+            <section class="artist-card">
+                <div class="artist-header">
+                    <div class="artist-icon">🔥</div>
+                    <h2 class="artist-name">XXXTENTACION</h2>
+                </div>
+                
+                <div class="artist-info">
+                    Jahseh Dwayne Ricardo Onfroy (1998-2018)，美国说唱歌手、歌手和词曲作者。
+                    音乐风格多样，从硬核说唱到情感民谣，作品充满原始的情感力量。
+                </div>
+                
+                <div class="genre-tags">
+                    <span class="genre-tag">SoundCloud Rap</span>
+                    <span class="genre-tag">Emo Rap</span>
+                    <span class="genre-tag">Lo-Fi</span>
+                    <span class="genre-tag">Hardcore Hip Hop</span>
+                </div>
+                
+                <!-- 专辑封面 -->
+                <div class="albums-section">
+                    <h3 class="section-title">代表作品</h3>
+                    <div class="albums-grid">
+                        <div class="album-item">
+                            <img src="https://c-ssl.duitang.com/uploads/item/201710/05/20171005165751_nvVRd.jpeg" 
+                                 alt="17" class="album-cover">
+                            <div class="album-info">
+                                <div class="album-title">17</div>
+                                <div class="album-year">2017</div>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="https://ts1.tc.mm.bing.net/th/id/R-C.4a1107bfdaeb2ed0506ad2ef0fe9f664?rik=8eq66H4S4Uxo5A&riu=http%3a%2f%2f5b0988e595225.cdn.sohucs.com%2fimages%2f20191206%2ff38f75e8857c4472a5752417fe75cb30.jpeg&ehk=0oM0TfRKUC4jmSo%2brdLGvyKTx67icPODHyPVYn8RR20%3d&risl=&pid=ImgRaw&r=0" 
+                                 alt="?" class="album-cover">
+                            <div class="album-info">
+                                <div class="album-title">?</div>
+                                <div class="album-year">2018</div>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="https://ts3.tc.mm.bing.net/th/id/OIP-C.hf5BidRyd096dnDKXAx1TQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                                 alt="Skins" class="album-cover">
+                            <div class="album-info">
+                                <div class="album-title">Skins</div>
+                                <div class="album-year">2018</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 热门歌曲 -->
+                <div class="top-tracks">
+                    <h3 class="section-title">热门歌曲</h3>
+                    <ul class="track-list">
+                        <li class="track-item">
+                            <span class="track-name">SAD!</span>
+                            <span class="track-plays">⭐ 经典</span>
+                        </li>
+                        <li class="track-item">
+                            <span class="track-name">Jocelyn Flores</span>
+                            <span class="track-plays">😢 情感</span>
+                        </li>
+                        <li class="track-item">
+                            <span class="track-name">Look at Me!</span>
+                            <span class="track-plays">🔥 硬核</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="recommendation">
+                    <div class="recommendation-title">个人推荐</div>
+                    <div>《17》专辑展现了X内心最脆弱的一面，是emo rap的经典之作。</div>
+                </div>
+            </section>
+            
+            <!-- SZA -->
+            <section class="artist-card">
+                <div class="artist-header">
+                    <div class="artist-icon">🎶</div>
+                    <h2 class="artist-name">SZA</h2>
+                </div>
+                
+                <div class="artist-info">
+                    Solána Imani Rowe，美国歌手、词曲作者。以独特的嗓音、R&B和neo soul风格著称。
+                    歌词常探讨爱情、自我认同和女性赋权等主题。
+                </div>
+                
+                <div class="genre-tags">
+                    <span class="genre-tag">R&B</span>
+                    <span class="genre-tag">Neo Soul</span>
+                    <span class="genre-tag">Pop</span>
+                    <span class="genre-tag">Alternative R&B</span>
+                </div>
+                
+                <!-- 专辑封面 -->
+                <div class="albums-section">
+                    <h3 class="section-title">音乐作品</h3>
+                    <div class="albums-grid">
+                        <div class="album-item">
+                            <img src="https://ts4.tc.mm.bing.net/th/id/OIP-C.BLqvYBxAPrlSsiOrDI1JVAHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                                 alt="Ctrl" class="album-cover">
+                            <div class="album-info">
+                                <div class="album-title">Ctrl</div>
+                                <div class="album-year">2017</div>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="https://ts1.tc.mm.bing.net/th/id/R-C.3974e2650581697e8d3b330e2968c5ec?rik=dqBL%2bvvbocV7dQ&riu=http%3a%2f%2fp2.music.126.net%2fqQ5e7rM-xY6YWJW9_3tR-w%3d%3d%2f109951168121859537.jpg&ehk=Bx8GrmDRXTZ8D%2bWdReM8bzns6H%2fEnVIPITnt2S3egL8%3d&risl=&pid=ImgRaw&r=0" 
+                                 alt="SOS" class="album-cover">
+                            <div class="album-info">
+                                <div class="album-title">SOS</div>
+                                <div class="album-year">2022</div>
+                            </div>
+                        </div>
+                        <div class="album-item">
+                            <img src="https://ts1.tc.mm.bing.net/th/id/R-C.b7c3fa03f59a36d4cfe6fd1a57bd8281?rik=%2f2sDMqedw1EcmA&riu=http%3a%2f%2fk.sinaimg.cn%2fn%2fsinakd20231211ac%2f96%2fw2048h2048%2f20231211%2fcc52-f6e0f0ca0b32942ecc576880b2aca0da.jpg%2fw700d1q75cms.jpg&ehk=ARbXR34u%2bALK%2fkpY6GgpGeg2jVL7ue3U5UKaxdXV8Rs%3d&risl=&pid=ImgRaw&r=0" 
+                                 alt="Lana" class="album-cover">
+                            <div class="album-info">
+                                <div class="album-title">Lana</div>
+                                <div class="album-year">2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 热门歌曲 -->
+                <div class="top-tracks">
+                    <h3 class="section-title">热门歌曲</h3>
+                    <ul class="track-list">
+                        <li class="track-item">
+                            <span class="track-name">Kill Bill</span>
+                            <span class="track-plays">🔥 热门</span>
+                        </li>
+                        <li class="track-item">
+                            <span class="track-name">Good Days</span>
+                            <span class="track-plays">🌞 治愈</span>
+                        </li>
+                        <li class="track-item">
+                            <span class="track-name">The Weekend</span>
+                            <span class="track-plays">⭐ 经典</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="recommendation">
+                    <div class="recommendation-title">个人推荐</div>
+                    <div>《Ctrl》是当代R&B的里程碑，SZA用真诚的歌词打动了无数听众。</div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- 个人音乐数据 -->
+        <section class="artist-card" style="margin-top: 40px;">
+            <h2 style="color: #ff69b4; margin-bottom: 20px;">我的音乐数据</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2em; color: #ff69b4;">不详</div>
+                    <div>年度听歌数量</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2em; color: #ff69b4;">Hip Hop</div>
+                    <div>最喜爱流派</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2em; color: #ff69b4;">不详</div>
+                    <div>开始听歌年份</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2em; color: #ff69b4;">网易云</div>
+                    <div>主要平台</div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // 添加交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.artist-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

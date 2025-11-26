@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LQH的第一个网页</title>
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #000000; /* 黑色背景 */
+            color: #ffffff; /* 白色字体 */
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 头部样式 */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .welcome-title {
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.5); /* 粉色阴影 */
+            animation: fadeIn 1s ease-in;
+            color: #ff69b4; /* 粉色字体 */
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.8;
+            margin-bottom: 50px;
+            color: #cccccc; /* 浅灰色副标题 */
+        }
+        
+        /* 栏目网格布局 */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+        
+        .section-card {
+            background: rgba(0, 0, 0, 0.8); /* 半透明黑色背景 */
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent; /* 为渐变边框做准备 */
+            background-clip: padding-box; /* 重要：防止背景色溢出到边框 */
+        }
+        
+        /* 紫色渐变边框 */
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3); /* 紫色渐变 */
+            border-radius: 17px; /* 比卡片大2px */
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .section-card:hover::before {
+            animation: borderGlow 1s ease-in-out infinite alternate;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.3);
+        }
+        
+        .section-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        
+        .section-description {
+            color: #cccccc;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .learn-more-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .learn-more-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+            background: linear-gradient(45deg, #da70d6, #8a2be2);
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes borderGlow {
+            0% {
+                opacity: 0.8;
+                background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            }
+            100% {
+                opacity: 1;
+                background: linear-gradient(45deg, #ba55d3, #9370db, #da70d6, #8a2be2);
+            }
+        }
+        
+        .section-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .welcome-title {
+                font-size: 2em;
+            }
+            
+            .sections-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .section-card {
+                padding: 20px;
+            }
+        }
+        
+        /* 添加星空背景效果 */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <!-- 网页标题和欢迎语 -->
+        <header class="header">
+            <h1 class="welcome-title">Welcome to LQH's First Web!</h1>
+            <p class="subtitle">探索我的个人世界，了解更多关于我的故事</p>
+        </header>
+        
+        <!-- 栏目区域 -->
+        <main class="sections-grid">
+            <!-- 个人简介栏目 -->
+            <div class="section-card" style="animation-delay: 0.1s;">
+                <div class="section-icon">👤</div>
+                <h2 class="section-title">个人简介</h2>
+                <p class="section-description">
+                    了解我的基本信息、成长经历和个人特点，认识真实的我。
+                </p>
+                <a href="profile.html" class="learn-more-btn">了解更多</a>
+            </div>
+            
+            <!-- 爱好栏目 -->
+            <div class="section-card" style="animation-delay: 0.2s;">
+                <div class="section-icon">🎯</div>
+                <h2 class="section-title">我的爱好</h2>
+                <p class="section-description">
+                    探索我的兴趣爱好和特长，发现生活中的乐趣所在。
+                </p>
+                <a href="hobbies.html" class="learn-more-btn">了解更多</a>
+            </div>
+            
+            <!-- 喜欢的电影栏目 -->
+            <div class="section-card" style="animation-delay: 0.3s;">
+                <div class="section-icon">🎬</div>
+                <h2 class="section-title">喜欢的电影</h2>
+                <p class="section-description">
+                    浏览我收藏的电影清单，分享观影心得和推荐影片。
+                </p>
+                <a href="movies.html" class="learn-more-btn">了解更多</a>
+            </div>
+            
+            <!-- 音乐栏目 -->
+            <div class="section-card" style="animation-delay: 0.4s;">
+                <div class="section-icon">🎵</div>
+                <h2 class="section-title">音乐世界</h2>
+                <p class="section-description">
+                    进入我的音乐空间，发现我喜欢的音乐风格和歌单推荐。
+                </p>
+                <a href="music.html" class="learn-more-btn">了解更多</a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // 创建星空背景
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 100;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // 随机位置和大小
+                const size = Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // 添加交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            
+            const cards = document.querySelectorAll('.section-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

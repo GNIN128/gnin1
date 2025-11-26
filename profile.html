@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简介 - LQH的第一个网页</title>
+    <style>
+        /* 基础样式 - 与主页保持一致 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 导航栏 */
+        .nav-bar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+            border-bottom: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        
+        .nav-bar::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+        }
+        
+        .nav-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .back-btn {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .page-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            color: #cccccc;
+            font-size: 1.2em;
+        }
+        
+        /* 个人简介内容 */
+        .profile-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .profile-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            border-radius: 17px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+        }
+        
+        .basic-info {
+            text-align: center;
+        }
+        
+        .info-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        
+        .info-label {
+            color: #ff69b4;
+            font-weight: bold;
+        }
+        
+        /* 详细信息区域 */
+        .detail-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #ff69b4;
+            border-left: 4px solid #ff69b4;
+            padding-left: 15px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #8a2be2, #da70d6);
+        }
+        
+        .timeline-item {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff69b4;
+        }
+        
+        .timeline-date {
+            color: #da70d6;
+            font-weight: bold;
+        }
+        
+        /* 技能标签 */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2em;
+            }
+            
+            .nav-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        /* 动画 */
+        @keyframes borderGlow {
+            0% {
+                opacity: 0.8;
+                background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            }
+            100% {
+                opacity: 1;
+                background: linear-gradient(45deg, #ba55d3, #9370db, #da70d6, #8a2be2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="logo">LQH的个人空间</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- 页面标题 -->
+        <header class="page-header">
+            <h1 class="page-title">个人简介</h1>
+            <p class="page-subtitle">纯正的懒人</p>
+        </header>
+        
+        <!-- 主要内容 -->
+        <main class="profile-content">
+            <!-- 左侧：基本信息卡片 -->
+            <div class="profile-card">
+                <div class="avatar">👤</div>
+                <div class="basic-info">
+                    <h2>刘启涵</h2>
+                    <div class="info-item">
+                        <span class="info-label">年龄：</span>
+                        <span>18岁</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">职业：</span>
+                        <span>学生</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">地点：</span>
+                        <span>武汉</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">专业：</span>
+                        <span>计算机科学与技术</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧：详细信息 -->
+            <div class="profile-card">
+                <!-- 关于我 -->
+                <section class="detail-section">
+                    <h3 class="section-title">关于我</h3>
+                    <p>本人很懒，什么东西也不想留下。</p>
+                    <p>MBTI:ENFP, 非常好打交道,在熟人面前是社交恐怖份子（滑稽）</p>
+                </section>
+                
+                <!-- 教育背景 -->
+                <section class="detail-section">
+                    <h3 class="section-title">教育背景</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">2025-2029</div>
+                            <div class="timeline-content">
+                                <strong>华中科技大学</strong>
+                                <p>计算机科学与技术专业</p>
+                                
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">2022-2025</div>
+                            <div class="timeline-content">
+                                <strong>长沙市雅礼中学</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                
+                
+                <!-- 口头禅 -->
+                <section class="detail-section">
+                    <h3 class="section-title">口头禅</h3>
+                    <blockquote style="
+                        border-left: 4px solid #ff69b4;
+                        padding-left: 20px;
+                        margin: 15px 0;
+                        font-style: italic;
+                        color: #cccccc;
+                    ">
+                        "麻了（更多口头禅请详细咨询本人）"
+                    </blockquote>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // 添加简单的交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.profile-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影收藏 - LQH的第一个网页</title>
+    <style>
+        /* 基础样式 - 与主页保持一致 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #000000;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* 导航栏 */
+        .nav-bar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px 0;
+            border-bottom: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .nav-bar::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .back-btn {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .page-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .page-subtitle {
+            color: #cccccc;
+            font-size: 1.2em;
+        }
+        
+        /* 导演介绍区域 */
+        .director-section {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        
+        .director-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            border-radius: 17px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .director-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .director-icon {
+            font-size: 3em;
+            margin-right: 20px;
+        }
+        
+        .director-title {
+            font-size: 2em;
+            color: #ff69b4;
+        }
+        
+        .director-info {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .director-image {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .director-bio {
+            color: #cccccc;
+            line-height: 1.8;
+        }
+        
+        .director-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5em;
+            color: #ff69b4;
+            font-weight: bold;
+        }
+        
+        /* 电影网格布局 */
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .movie-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .movie-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            border-radius: 17px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .movie-title {
+            font-size: 1.3em;
+            color: #ff69b4;
+            margin-bottom: 10px;
+        }
+        
+        .movie-meta {
+            color: #cccccc;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .movie-rating {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        
+        .movie-review {
+            color: #cccccc;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+        
+        .movie-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tag {
+            background: linear-gradient(45deg, #8a2be2, #da70d6);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+        }
+        
+        /* 其他导演作品区域 */
+        .other-directors-section {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+        
+        .other-directors-section::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #ff6b6b, #4ecdc4);
+            border-radius: 17px;
+            z-index: -1;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .section-title {
+            font-size: 2em;
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .directors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .director-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .director-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .director-card-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        .director-card-title {
+            font-size: 1.3em;
+            color: #4ecdc4;
+            margin-bottom: 10px;
+        }
+        
+        .director-card-movies {
+            color: #cccccc;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        /* 动画效果 */
+        @keyframes borderGlow {
+            0% {
+                opacity: 0.8;
+                background: linear-gradient(45deg, #8a2be2, #da70d6, #9370db, #ba55d3);
+            }
+            100% {
+                opacity: 1;
+                background: linear-gradient(45deg, #ba55d3, #9370db, #da70d6, #8a2be2);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .director-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title {
+                font-size: 2em;
+            }
+            
+            .movies-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .directors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="logo">LQH的个人空间</div>
+            <a href="index.html" class="back-btn">← 返回首页</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- 页面标题 -->
+        <header class="page-header">
+            <h1 class="page-title">电影收藏</h1>
+            <p class="page-subtitle">探索我的电影世界，分享观影心得</p>
+        </header>
+        
+        <!-- 丹尼斯·维伦纽瓦导演介绍 -->
+        <section class="director-section">
+            <div class="director-header">
+                <div class="director-icon">🎬</div>
+                <h2 class="director-title">最爱的导演：丹尼斯·维伦纽瓦</h2>
+            </div>
+            
+            <div class="director-info">
+                <div>
+                    <img src="https://via.placeholder.com/300x400/8a2be2/ffffff?text=Denis+Villeneuve" 
+                         alt="丹尼斯·维伦纽瓦" class="director-image">
+                </div>
+                <div class="director-bio">
+                    <p>丹尼斯·维伦纽瓦（Denis Villeneuve）是加拿大法语区导演、编剧和制片人。他的电影以深刻的主题、震撼的视觉效果和独特的叙事风格著称。</p>
+                    <p>维伦纽瓦的作品常常探讨人性、记忆和身份认同等深刻主题，视觉风格宏大而富有诗意，擅长将哲学思考融入类型片中。</p>
+                    
+                    <div class="director-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">1967</div>
+                            <div>出生年份</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">加拿大</div>
+                            <div>国籍</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12+</div>
+                            <div>导演作品</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">奥斯卡</div>
+                            <div>多次提名</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 维伦纽瓦经典作品 -->
+        <section>
+            <h2 class="section-title">最爱的三部作品</h2>
+            
+            <div class="movies-grid">
+                <!-- 沙丘 -->
+                <div class="movie-card">
+                    <img src="https://ts4.tc.mm.bing.net/th/id/OIP-C.bHimJNIF5lK0NnfsPS74owHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" 
+                         alt="沙丘电影海报" class="movie-poster">
+                    <h3 class="movie-title">沙丘 (2021)</h3>
+                    <div class="movie-meta">
+                        <span class="movie-rating">⭐ 8.0/10</span> | 科幻/冒险 | 155分钟
+                    </div>
+                    <p class="movie-review">
+                        宏大的科幻史诗，维伦纽瓦视觉风格的巅峰之作。汉斯·季默的配乐与沙漠美学完美结合。
+                    </p>
+                    <div class="movie-tags">
+                        <span class="tag">科幻史诗</span>
+                        <span class="tag">视觉震撼</span>
+                        <span class="tag">最佳音效</span>
+                    </div>
+                </div>
+                
+                <!-- 银翼杀手2049 -->
+                <div class="movie-card">
+                    <img src="https://ts1.tc.mm.bing.net/th/id/R-C.34ab04a638098c4940e55dd611898a91?rik=e%2bngjAVkxPnr7Q&riu=http%3a%2f%2fn.sinaimg.cn%2ffront20200511ac%2f66%2fw690h976%2f20200511%2fa864-itmiwry9820432.jpg&ehk=zL%2btdmr2MEHos9EYvogRgHMuz4nH4OodxYdwD%2fzGyHg%3d&risl=&pid=ImgRaw&r=0" 
+                         alt="银翼杀手2049海报" class="movie-poster">
+                    <h3 class="movie-title">银翼杀手2049 (2017)</h3>
+                    <div class="movie-meta">
+                        <span class="movie-rating">⭐ 8.0/10</span> | 科幻/惊悚 | 164分钟
+                    </div>
+                    <p class="movie-review">
+                        对经典的成功续写，摄影和美术设计堪称完美。瑞恩·高斯林的表演令人印象深刻。
+                    </p>
+                    <div class="movie-tags">
+                        <span class="tag">赛博朋克</span>
+                        <span class="tag">摄影大师</span>
+                        <span class="tag">哲学思考</span>
+                    </div>
+                </div>
+                
+                <!-- 降临 -->
+                <div class="movie-card">
+                    <img src="https://www.mlito.com/wp-content/uploads/2019/05/5E07A23D-2FAB-4AE2-9655-F3BD1E4E8533.jpeg" 
+                         alt="降临电影海报" class="movie-poster">
+                    <h3 class="movie-title">降临 (2016)</h3>
+                    <div class="movie-meta">
+                        <span class="movie-rating">⭐ 7.9/10</span> | 科幻/剧情 | 116分钟
+                    </div>
+                    <p class="movie-review">
+                        关于语言和时间的深刻探讨，非线性的叙事结构令人惊叹。艾米·亚当斯的表演细腻动人。(ps:建议阅读原著《你一生的故事》)
+                    </p>
+                    <div class="movie-tags">
+                        <span class="tag">语言学</span>
+                        <span class="tag">时间悖论</span>
+                        <span class="tag">情感深刻</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 其他导演作品 -->
+        <section class="other-directors-section">
+            <h2 class="section-title">其他喜爱的导演作品</h2>
+            
+            <div class="directors-grid">
+                <!-- 克里斯托弗·诺兰 -->
+                <div class="director-card">
+                    <div class="director-card-icon">🎭</div>
+                    <h3 class="director-card-title">克里斯托弗·诺兰</h3>
+                    <p class="director-card-movies">
+                        代表作：<br>
+                        《星际穿越》<br>
+                        《盗梦空间》<br>
+                        《信条》（感觉被低估，物理原理很有意思）<br>
+                        《黑暗骑士》三部曲
+                    </p>
+                </div>
+                
+                <!-- 宫崎骏 -->
+                <div class="director-card">
+                    <div class="director-card-icon">🐉</div>
+                    <h3 class="director-card-title">斯皮尔伯格......</h3>
+                    <p class="director-card-movies">
+                        代表作：略<br>
+                        
+                    </p>
+                </div>
+                
+                
+    
+    <script>
+        // 添加交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.movie-card, .director-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
